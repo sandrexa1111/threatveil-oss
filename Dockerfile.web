@@ -15,7 +15,7 @@ RUN pnpm install --frozen-lockfile
 COPY apps/web ./apps/web
 RUN mkdir -p apps/web/public && pnpm --filter @threatveil/web build
 
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:774b7d020b24214835769e24c3544835526cd0288f0b094eae48e8b2c2429a79 AS runtime
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121 AS runtime
 # The standalone server needs Node only; this base has no shell or package manager.
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=8080 TV_LOCAL_AUTH=false
